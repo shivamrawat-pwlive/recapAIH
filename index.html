@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recap – PhysicsWallah</title>
+<meta name="description" content="Recap is a smart revision planning feature inside the PhysicsWallah app — helping JEE & NEET students study smarter, track progress, and never miss a topic." />
+<meta property="og:title" content="Recap – PhysicsWallah" />
+<meta property="og:description" content="Smart revision planning for JEE & NEET students. Track progress, build daily study plans, and ace your exam." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#1A73E8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+<style>
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --primary:       #1A73E8;
+  --primary-dark:  #0D5DBD;
+  --primary-light: #E3F0FF;
+  --accent:        #FF6B35;
+  --green:         #27AE60;
+  --green-light:   #E6F9EE;
+  --red:           #E53935;
+  --red-light:     #FDECEA;
+  --orange:        #FF9800;
+  --orange-light:  #FFF3E0;
+  --yellow:        #F9A825;
+  --purple:        #7C4DFF;
+  --purple-light:  #EDE7F6;
+
+  --bg:            #F4F6FA;
+  --surface:       #FFFFFF;
+  --surface-2:     #F0F4F8;
+  --border:        #E8ECF0;
+  --border-strong: #D0D7E2;
+
+  --text-heading:  #1B2124;
+  --text-body:     #3D3D3D;
+  --text-muted:    #757575;
+  --text-subtle:   #A0A8B4;
+  --text-white:    #FFFFFF;
+
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 999px;
+
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.07);
+  --shadow-md:  0 2px 12px rgba(0,0,0,0.10);
+  --shadow-lg:  0 6px 28px rgba(0,0,0,0.14);
+
+  --font: 'Reddit Sans', sans-serif;
+  --nav-h: 56px;
+  --bottom-nav-h: 68px;
+}
+
+/* ─── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+body {
+  font-family: var(--font);
+  background: #13151C;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+input  { font-family: var(--font); }
+
+/* ─── Page Header ────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0;
+}
+.page-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.page-logo-text {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.page-logo-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+}
+.page-header-badge {
+  background: rgba(26,115,232,0.15);
+  border: 1px solid rgba(26,115,232,0.3);
+  color: #6AABFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+}
+
+/* ─── Main Stage ─────────────────────────────────────────── */
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 32px;
+  gap: 32px;
+}
+
+.stage-label {
+  text-align: center;
+}
+.stage-label h1 {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.stage-label h1 span { color: var(--primary); }
+.stage-label p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* ─── Screen Nav Pills ───────────────────────────────────── */
+.screen-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 6px;
+  border-radius: var(--radius-xl);
+}
+.screen-nav-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.screen-nav-btn:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.06); }
+.screen-nav-btn.active {
+  background: #fff;
+  color: #13151C;
+}
+
+/* ─── Phone Shell ────────────────────────────────────────── */
+.phone-wrapper {
+  display: flex;
+  justify-content: center;
+}
+.phone {
+  width: 360px;
+  background: var(--bg);
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 30px 80px rgba(0,0,0,0.6),
+    0 0 0 8px rgba(255,255,255,0.04);
+  position: relative;
+  flex-shrink: 0;
+  display: none;
+}
+.phone.active { display: block; }
+
+/* ─── Status Bar ─────────────────────────────────────────── */
+.status-bar {
+  background: var(--surface);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-heading);
+  flex-shrink: 0;
+}
+.status-bar .time { font-weight: 700; font-size: 13px; }
+.status-icons { display: flex; align-items: center; gap: 5px; }
+.status-icons svg { width: 16px; height: 16px; fill: var(--text-heading); }
+
+/* ─── Screen Body ────────────────────────────────────────── */
+.screen {
+  display: none;
+  flex-direction: column;
+  height: calc(100vh - 40px);
+  max-height: 780px;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg);
+}
+.screen.active { display: flex; }
+.scrollable {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scrollable::-webkit-scrollbar { display: none; }
+
+/* ─── Top Nav Bar ────────────────────────────────────────── */
+.top-nav {
+  background: var(--surface);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 10;
+}
+.top-nav .nav-left { flex: 1; display: flex; align-items: center; gap: 8px; }
+.top-nav .nav-right { display: flex; align-items: center; gap: 4px; }
+.hamburger-btn { padding: 8px; border-radius: var(--radius-sm); }
+.hamburger-btn svg { width: 20px; height: 20px; stroke: var(--text-heading); fill: none; }
+.nav-icon-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.nav-icon-btn:hover { background: var(--bg); }
+.nav-icon-btn svg { width: 20px; height: 20px; }
+.xp-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 4px;
+}
+.streak-badge {
+  background: #FFF3E0;
+  color: var(--orange);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 3px;
+}
+
+/* ─── Batch Header ───────────────────────────────────────── */
+.batch-header {
+  background: var(--surface);
+  padding: 10px 16px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.batch-label { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.batch-name-row { display: flex; align-items: center; justify-content: space-between; }
+.batch-name { font-size: 18px; font-weight: 700; color: var(--text-heading); display: flex; align-items: center; gap: 6px; }
+.batch-name svg { width: 16px; height: 16px; fill: var(--text-muted); }
+.batch-menu-btn { width: 32px; height: 32px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--bg); }
+.batch-menu-btn svg { width: 20px; height: 20px; stroke: var(--text-muted); fill: none; }
+
+/* ─── Bottom Nav ─────────────────────────────────────────── */
+.bottom-nav {
+  height: var(--bottom-nav-h);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s;
+  padding: 8px 0 10px;
+}
+.bottom-nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.bottom-nav-item.active { color: var(--primary); }
+.bottom-nav-item.active svg { stroke: var(--primary); }
+
+/* ─── Section Header ─────────────────────────────────────── */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 16px 8px;
+}
+.section-title { font-size: 16px; font-weight: 700; color: var(--text-heading); }
+.view-all-btn { font-size: 12px; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 2px; }
+.view-all-btn svg { width: 16px; height: 16px; stroke: var(--primary); fill: none; }
+
+/* ─── Quick Nav Grid ─────────────────────────────────────── */
+.quick-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 16px;
+}
+.quick-nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 4px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.quick-nav-item:hover { background: rgba(0,0,0,0.04); }
+.quick-nav-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.quick-nav-label { font-size: 11px; font-weight: 500; color: var(--text-body); text-align: center; line-height: 1.3; }
+
+/* ─── Recap Stats Card ───────────────────────────────────── */
+.recap-card {
+  margin: 8px 16px;
+  background: var(--primary-light);
+  border-radius: var(--radius-lg);
+  padding: 14px 14px 16px;
+  border: 1px solid rgba(26,115,232,0.15);
+}
+.recap-card-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.recap-card-title { font-size: 12px; font-weight: 500; color: var(--primary-dark); }
+.recap-stats-row { display: flex; gap: 8px; }
+.recap-stat {
+  flex: 1;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: var(--shadow-sm);
+}
+.recap-stat-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.recap-stat-label { font-size: 9px; color: var(--text-muted); text-align: center; line-height: 1.3; font-weight: 500; }
+.recap-stat-value { font-size: 13px; font-weight: 700; color: var(--text-heading); }
+
+/* ─── Upcoming Events ────────────────────────────────────── */
+.event-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.event-item:hover { background: var(--surface-2); }
+.event-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.event-info { flex: 1; }
+.event-time { font-size: 10px; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+.live-badge { background: var(--red); color: white; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.05em; }
+.event-title { font-size: 13px; font-weight: 600; color: var(--text-heading); margin-top: 2px; }
+.event-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+.event-chevron svg { width: 16px; height: 16px; stroke: var(--text-muted); fill: none; }
+
+/* ─── Recap Flow: Today's Revision Plan ─────────────────── */
+.recap-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #1557B0 100%);
+  padding: 18px 16px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.recap-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='50' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='20'/%3E%3C/svg%3E") repeat;
+  background-size: 80px;
+  opacity: 0.5;
+}
+.recap-hero-greeting { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.75); margin-bottom: 4px; position: relative; z-index: 1; }
+.recap-hero-title { font-size: 22px; font-weight: 800; color: white; position: relative; z-index: 1; }
+.recap-hero-sub { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 3px; position: relative; z-index: 1; }
+
+.on-track-banner {
+  margin: 12px 16px;
+  background: var(--green-light);
+  border: 1px solid rgba(39,174,96,0.25);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12px; color: var(--green); font-weight: 500;
+}
+.on-track-banner svg { width: 16px; height: 16px; stroke: var(--green); fill: none; flex-shrink: 0; margin-top: 1px; }
+
+.commitment-card {
+  margin: 0 16px 12px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.commitment-label { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.commitment-time { font-size: 28px; font-weight: 800; color: var(--text-heading); }
+.commitment-icon { font-size: 28px; }
+
+.priority-label {
+  padding: 0 16px 8px;
+  font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.topic-card {
+  margin: 0 16px 10px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.topic-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.topic-icon { font-size: 22px; width: 40px; text-align: center; }
+.topic-info { flex: 1; }
+.topic-name { font-size: 14px; font-weight: 700; color: var(--text-heading); }
+.topic-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.topic-meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.confidence-tag {
+  font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full);
+}
+.confidence-tag.medium { background: #FFF3E0; color: #E65100; }
+.confidence-tag.low    { background: var(--red-light); color: var(--red); }
+.confidence-tag.high   { background: var(--green-light); color: var(--green); }
+.duration-tag { font-size: 10px; font-weight: 600; color: var(--text-muted); background: var(--bg); padding: 2px 8px; border-radius: var(--radius-full); }
+.topic-arrow svg { width: 18px; height: 18px; stroke: var(--text-muted); fill: none; }
+
+.start-studying-btn {
+  margin: 16px 16px 20px;
+  width: calc(100% - 32px);
+  background: linear-gradient(135deg, var(--primary) 0%, #1557B0 100%);
+  color: white;
+  font-size: 15px; font-weight: 700;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 16px rgba(26,115,232,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.start-studying-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(26,115,232,0.5); }
+.start-studying-btn svg { width: 20px; height: 20px; stroke: white; fill: none; }
+
+/* ─── Progress Screen ────────────────────────────────────── */
+.readiness-card {
+  margin: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.readiness-label { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.readiness-pct { font-size: 52px; font-weight: 900; color: var(--primary); line-height: 1; }
+.readiness-desc { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+.stat-pill-row {
+  display: flex; gap: 10px;
+  margin: 0 16px 12px;
+}
+.stat-pill {
+  flex: 1; background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 14px 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.stat-pill-icon { font-size: 20px; margin-bottom: 4px; }
+.stat-pill-label { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+.stat-pill-value { font-size: 22px; font-weight: 800; color: var(--text-heading); }
+
+.topic-mastery-section { padding: 0 16px; }
+.topic-mastery-item {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+.topic-mastery-info { flex: 1; }
+.topic-mastery-name { font-size: 13px; font-weight: 600; color: var(--text-heading); margin-bottom: 5px; }
+.progress-bar-bg {
+  height: 6px; background: var(--border); border-radius: var(--radius-full); overflow: hidden;
+}
+.progress-bar-fill { height: 100%; border-radius: var(--radius-full); transition: width 0.6s ease; }
+.topic-mastery-pct { font-size: 13px; font-weight: 700; width: 36px; text-align: right; }
+
+.alert-banner {
+  margin: 12px 16px;
+  background: var(--orange-light);
+  border: 1px solid rgba(255,152,0,0.3);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12px; color: #E65100; font-weight: 500;
+}
+.alert-banner svg { width: 16px; height: 16px; stroke: var(--orange); fill: none; flex-shrink: 0; margin-top: 1px; }
+
+/* ─── Schedule Screen ────────────────────────────────────── */
+.schedule-update-banner {
+  margin: 12px 16px;
+  background: var(--primary-light);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--primary-dark); font-weight: 500;
+}
+.schedule-update-banner svg { width: 14px; height: 14px; fill: var(--primary); flex-shrink: 0; }
+
+.schedule-day { margin: 0 16px 4px; }
+.schedule-day-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0 8px;
+}
+.schedule-day-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--text-heading);
+}
+.schedule-day-label .emoji { font-size: 16px; }
+.rest-tag {
+  font-size: 10px; font-weight: 700; background: var(--green-light);
+  color: var(--green); padding: 3px 10px; border-radius: var(--radius-full);
+}
+.schedule-topic-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 0;
+}
+.schedule-topic-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.schedule-topic-text { font-size: 13px; font-weight: 500; color: var(--text-body); }
+.schedule-divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+.confidence-legend {
+  margin: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+.confidence-legend-title { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+.confidence-legend-row { display: flex; gap: 10px; }
+.confidence-legend-item {
+  flex: 1; display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600;
+}
+.confidence-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── Show more button ───────────────────────────────────── */
+.show-more-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 8px 16px;
+  font-size: 12px; font-weight: 600; color: var(--primary);
+  width: 100%;
+}
+.show-more-btn svg { width: 14px; height: 14px; stroke: var(--primary); fill: none; }
+
+/* ─── Study Zone Grid ────────────────────────────────────── */
+.study-zone-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; padding: 4px 16px 16px;
+}
+.study-zone-item {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 16px 8px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  cursor: pointer; transition: transform 0.15s;
+}
+.study-zone-item:hover { transform: translateY(-1px); }
+.study-zone-icon { font-size: 24px; }
+.study-zone-label { font-size: 12px; font-weight: 600; color: var(--text-body); }
+
+/* ─── Topic Detail Screen ────────────────────────────────── */
+.topic-detail-hero {
+  background: linear-gradient(135deg, #FF6B35 0%, #D9440A 100%);
+  padding: 18px 16px 20px; position: relative; overflow: hidden;
+}
+.topic-detail-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+}
+.back-btn {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+.back-btn svg { width: 18px; height: 18px; stroke: rgba(255,255,255,0.85); fill: none; }
+.topic-detail-title { font-size: 22px; font-weight: 800; color: white; position: relative; z-index: 1; }
+.topic-detail-meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; position: relative; z-index: 1; }
+.topic-detail-tag { background: rgba(255,255,255,0.2); color: white; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-full); }
+
+.resource-card {
+  margin: 0 16px 10px; background: var(--surface);
+  border-radius: var(--radius-lg); padding: 14px 16px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+  transition: transform 0.15s;
+}
+.resource-card:hover { transform: translateY(-1px); }
+.resource-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.resource-info { flex: 1; }
+.resource-title { font-size: 14px; font-weight: 700; color: var(--text-heading); }
+.resource-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.resource-action {
+  font-size: 11px; font-weight: 700; color: var(--primary);
+  background: var(--primary-light); padding: 5px 10px; border-radius: var(--radius-full);
+}
+
+/* ─── Empty / Error States ───────────────────────────────── */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 48px 24px; text-align: center; gap: 12px;
+}
+.empty-state .icon { font-size: 48px; }
+.empty-state-title { font-size: 16px; font-weight: 700; color: var(--text-heading); }
+.empty-state-sub { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.empty-action-btn {
+  margin-top: 8px; background: var(--primary); color: white;
+  font-size: 13px; font-weight: 700; padding: 12px 28px;
+  border-radius: var(--radius-full); box-shadow: 0 3px 12px rgba(26,115,232,0.35);
+}
+
+/* ─── Shared Utilities ───────────────────────────────────── */
+.divider { height: 8px; background: var(--bg); flex-shrink: 0; }
+.card-section { background: var(--surface); border-radius: var(--radius-lg); margin: 0 16px 10px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden; }
+.inline-card { background: var(--surface); border-radius: var(--radius-lg); margin: 0 16px 10px; padding: 14px 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.tag { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full); }
+.tag-blue { background: var(--primary-light); color: var(--primary); }
+.tag-green { background: var(--green-light); color: var(--green); }
+.tag-red { background: var(--red-light); color: var(--red); }
+.tag-orange { background: var(--orange-light); color: #E65100; }
+
+/* ─── Page Footer ────────────────────────────────────────── */
+.page-footer {
+  text-align: center;
+  padding: 20px 24px 28px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Mobile outer layout ────────────────────────────────── */
+@media (max-width: 480px) {
+  .page-header { padding: 14px 20px; }
+  .stage { padding: 24px 16px 24px; gap: 20px; }
+  .stage-label h1 { font-size: 20px; }
+  .screen-nav { gap: 4px; padding: 4px; }
+  .screen-nav-btn { font-size: 11px; padding: 6px 10px; gap: 3px; }
+  .phone { width: 100%; max-width: 360px; border-radius: 28px; }
+  .screen { max-height: 680px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE HEADER
+══════════════════════════════════════════════════════════ -->
+<header class="page-header">
+  <div class="page-logo">
+    <div class="page-logo-icon">📖</div>
+    <div>
+      <div class="page-logo-text">Recap</div>
+      <div class="page-logo-sub">PhysicsWallah</div>
+    </div>
+  </div>
+  <div class="page-header-badge">Design Prototype</div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN STAGE
+══════════════════════════════════════════════════════════ -->
+<main class="stage">
+
+  <div class="stage-label">
+    <h1>Smart <span>Revision Planning</span><br>for JEE & NEET</h1>
+    <p>Navigate through all 6 screens using the tabs below</p>
+  </div>
+
+  <!-- Screen Navigator -->
+  <nav class="screen-nav">
+    <button class="screen-nav-btn active" onclick="showScreen('home')">🏠 Home</button>
+    <button class="screen-nav-btn" onclick="showScreen('today-plan')">📋 Today's Plan</button>
+    <button class="screen-nav-btn" onclick="showScreen('progress')">📈 Progress</button>
+    <button class="screen-nav-btn" onclick="showScreen('schedule')">📅 Schedule</button>
+    <button class="screen-nav-btn" onclick="showScreen('topic-detail')">🔬 Topic Detail</button>
+    <button class="screen-nav-btn" onclick="showScreen('empty')">😴 Empty State</button>
+  </nav>
+
+  <!-- Phone Shell -->
+  <div class="phone-wrapper">
+
+    <!-- ══ SCREEN 1: HOME ══ -->
+    <div class="phone active" id="phone-home">
+      <div class="status-bar" style="background:#1B2124;color:#fff;">
+        <span class="time" style="color:#fff;">7:59</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24" style="fill:#fff;"><path d="M1 6l6 6 5-5 5 5 6-6"/></svg>
+          <svg viewBox="0 0 24 24" style="fill:#fff;"><path d="M5 12.5C7.5 10 10 8.5 12 8.5s4.5 1.5 7 4M8.5 16C9.8 14.7 10.8 14 12 14s2.2.7 3.5 2M11 19h2"/></svg>
+          <svg viewBox="0 0 24 24" style="fill:#fff;"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v2"/></svg>
+        </div>
+      </div>
+      <div class="screen active">
+        <div class="top-nav" style="background:#1B2124;border-bottom-color:#2E3338;">
+          <div class="nav-left">
+            <button class="hamburger-btn" style="padding:8px;display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><line x1="3" y1="5" x2="19" y2="5" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="11" x2="19" y2="11" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="17" x2="19" y2="17" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="nav-right">
+            <button class="nav-icon-btn">🎁</button>
+            <div class="streak-badge">🔥 1</div>
+            <div class="xp-badge">⚡ 100</div>
+            <button class="nav-icon-btn">
+              <svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="batch-header" style="background:#1B2124;border-bottom-color:#2E3338;">
+          <div class="batch-label" style="color:rgba(255,255,255,0.45);">Your Batch</div>
+          <div class="batch-name-row">
+            <div class="batch-name" style="color:#fff;">
+              Yakeen 3.0 2023
+              <svg viewBox="0 0 20 20" style="fill:rgba(255,255,255,0.5);"><path d="M5 8l5 5 5-5"/></svg>
+            </div>
+            <button class="batch-menu-btn" style="background:rgba(255,255,255,0.1);">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke="rgba(255,255,255,0.7)" fill="none"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="scrollable">
+          <div class="divider"></div>
+          <div class="quick-nav-grid">
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#E8F0FE;">📚</div><div class="quick-nav-label">All Classes</div></div>
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#FFF3E0;">📝</div><div class="quick-nav-label">All Tests</div></div>
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#FCE4EC;">❓</div><div class="quick-nav-label">Doubts</div></div>
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#F3E5F5;">👥</div><div class="quick-nav-label">Community</div></div>
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#E8F5E9;">📊</div><div class="quick-nav-label">Prep Meter</div></div>
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#FFF9C4;">🎯</div><div class="quick-nav-label">Saarthi</div></div>
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#E0F7FA;">🏆</div><div class="quick-nav-label">Khazana</div></div>
+            <div class="quick-nav-item"><div class="quick-nav-icon" style="background:#FBE9E7;">🗺️</div><div class="quick-nav-label">Pitara</div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-header">
+            <div class="section-title">📖 Your Revision Recap</div>
+            <button class="view-all-btn" onclick="showScreen('today-plan')">View All <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+          <div class="recap-card">
+            <div class="recap-card-header">
+              <span class="recap-card-title">Hey Arjun 👋 Glance at your Stats for Today</span>
+            </div>
+            <div class="recap-stats-row">
+              <div class="recap-stat" onclick="showScreen('today-plan')" style="cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;" onmouseenter="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 14px rgba(26,115,232,0.15)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+                <div class="recap-stat-icon" style="background:#E3F0FF;">⏱️</div>
+                <div class="recap-stat-label">Today's Time Spent</div>
+                <div class="recap-stat-value">3h 45m</div>
+                <div style="font-size:9px;font-weight:700;color:var(--primary);margin-top:2px;display:flex;align-items:center;gap:2px;">View Plan <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+              </div>
+              <div class="recap-stat" onclick="showScreen('progress')" style="cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;" onmouseenter="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 14px rgba(39,174,96,0.15)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+                <div class="recap-stat-icon" style="background:#E8F5E9;">🎯</div>
+                <div class="recap-stat-label">Exam Readiness</div>
+                <div class="recap-stat-value">80%</div>
+                <div style="font-size:9px;font-weight:700;color:var(--green);margin-top:2px;display:flex;align-items:center;gap:2px;">View Progress <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+              </div>
+              <div class="recap-stat" onclick="showScreen('schedule')" style="cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;" onmouseenter="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 14px rgba(255,152,0,0.15)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
+                <div class="recap-stat-icon" style="background:#FFF3E0;">🔥</div>
+                <div class="recap-stat-label">Study Streak</div>
+                <div class="recap-stat-value">7 Days</div>
+                <div style="font-size:9px;font-weight:700;color:var(--orange);margin-top:2px;display:flex;align-items:center;gap:2px;">View Plan <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-header">
+            <div class="section-title">Upcoming Events (5)</div>
+            <button class="view-all-btn">View Schedule <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+          <div class="card-section">
+            <div class="event-item">
+              <div class="event-icon" style="background:#E3F0FF;">👩‍🏫</div>
+              <div class="event-info">
+                <div class="event-time">10:00 AM <span class="live-badge">LIVE</span></div>
+                <div class="event-title">Lecture · Physics</div>
+                <div class="event-sub">Thermodynamics and its effect…</div>
+              </div>
+              <div class="event-chevron"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </div>
+            <div class="event-item" style="border-bottom:none;">
+              <div class="event-icon" style="background:#FFF3E0;">📄</div>
+              <div class="event-info">
+                <div class="event-time">10:00 PM</div>
+                <div class="event-title">DPP · Physics</div>
+                <div class="event-sub">Thermo Dynamics DHA 01</div>
+              </div>
+              <div class="event-chevron"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </div>
+          </div>
+          <button class="show-more-btn">Show more <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="divider"></div>
+          <div class="section-header"><div class="section-title">My Study Zone</div></div>
+          <div class="study-zone-grid">
+            <div class="study-zone-item"><div class="study-zone-icon">🕐</div><div class="study-zone-label">History</div></div>
+            <div class="study-zone-item"><div class="study-zone-icon">⬇️</div><div class="study-zone-label">Downloads</div></div>
+            <div class="study-zone-item"><div class="study-zone-icon">🔖</div><div class="study-zone-label">Bookmarks</div></div>
+            <div class="study-zone-item"><div class="study-zone-icon">🔖</div><div class="study-zone-label">Saved</div></div>
+            <div class="study-zone-item"><div class="study-zone-icon">📚</div><div class="study-zone-label">Library</div></div>
+            <div class="study-zone-item"><div class="study-zone-icon">📊</div><div class="study-zone-label">Reports</div></div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item active"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>STUDY</div>
+          <div class="bottom-nav-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>CENTRES</div>
+          <div class="bottom-nav-item"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>BATCHES</div>
+          <div class="bottom-nav-item" onclick="showScreen('today-plan')"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>TEST</div>
+          <div class="bottom-nav-item"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>STORE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 2: TODAY'S REVISION PLAN ══ -->
+    <div class="phone" id="phone-today-plan">
+      <div class="status-bar">
+        <span class="time">7:59</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24"><path d="M1 6l6 6 5-5 5 5 6-6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M5 12.5C7.5 10 10 8.5 12 8.5s4.5 1.5 7 4M8.5 16C9.8 14.7 10.8 14 12 14s2.2.7 3.5 2M11 19h2"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v2"/></svg>
+        </div>
+      </div>
+      <div class="screen active">
+        <div style="background:#E3F0FF;display:flex;align-items:center;padding:0 12px;height:var(--nav-h);gap:8px;flex-shrink:0;border-bottom:1px solid rgba(26,115,232,0.15);">
+          <button onclick="showScreen('home')" style="display:flex;align-items:center;gap:6px;color:#1A73E8;font-size:13px;font-weight:600;font-family:var(--font);padding:6px 4px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back
+          </button>
+          <div style="flex:1;text-align:center;font-size:15px;font-weight:700;color:#0D3A7A;margin-right:52px;">Revision Recap</div>
+        </div>
+        <div style="background:#E3F0FF;padding:18px 16px 20px;position:relative;overflow:hidden;flex-shrink:0;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 90% 50%,rgba(26,115,232,0.08) 0%,transparent 65%);pointer-events:none;"></div>
+          <div style="font-size:22px;font-weight:800;color:#0D3A7A;position:relative;z-index:1;">Today's Revision Plan</div>
+          <div style="font-size:11px;color:#1A73E8;margin-top:3px;position:relative;z-index:1;font-weight:500;">38 days until your exam</div>
+        </div>
+        <div style="background:#fff;display:flex;border-bottom:2px solid var(--border);flex-shrink:0;">
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:700;color:#1A73E8;border-bottom:2px solid #1A73E8;margin-bottom:-2px;">Home</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;" onclick="showScreen('progress')">Progress</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;" onclick="showScreen('schedule')">Plan</div>
+        </div>
+        <div class="scrollable">
+          <div class="on-track-banner">
+            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            You're on track! Complete 2–3 topics today and you'll stay ahead.
+          </div>
+          <div class="commitment-card">
+            <div><div class="commitment-label">Today's Commitment</div><div class="commitment-time">3h 45min</div></div>
+            <div class="commitment-icon">⏱️</div>
+          </div>
+          <div class="priority-label">Priority Topics</div>
+          <div class="topic-card" onclick="showScreen('topic-detail')">
+            <div class="topic-icon">∫</div>
+            <div class="topic-info">
+              <div class="topic-name">Calculus Integration</div>
+              <div class="topic-sub">Weak areas need focus</div>
+              <div class="topic-meta"><span class="confidence-tag medium">Medium Confidence</span><span class="duration-tag">90min</span></div>
+            </div>
+            <div class="topic-arrow"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">⚛️</div>
+            <div class="topic-info">
+              <div class="topic-name">Chemical Bonding</div>
+              <div class="topic-sub">Urgent focus needed</div>
+              <div class="topic-meta"><span class="confidence-tag low">Low Confidence</span><span class="duration-tag">75min</span></div>
+            </div>
+            <div class="topic-arrow"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🧪</div>
+            <div class="topic-info">
+              <div class="topic-name">Organic Synthesis</div>
+              <div class="topic-sub">Good progress made</div>
+              <div class="topic-meta"><span class="confidence-tag high">High Confidence</span><span class="duration-tag">80min</span></div>
+            </div>
+            <div class="topic-arrow"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">⚡</div>
+            <div class="topic-info">
+              <div class="topic-name">Electromagnetism</div>
+              <div class="topic-sub">Review session needed</div>
+              <div class="topic-meta"><span class="confidence-tag medium">Medium Confidence</span><span class="duration-tag">60min</span></div>
+            </div>
+            <div class="topic-arrow"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </div>
+          <button class="start-studying-btn">
+            <svg viewBox="0 0 24 24" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            ✦ Start Studying
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 3: YOUR PROGRESS ══ -->
+    <div class="phone" id="phone-progress">
+      <div class="status-bar">
+        <span class="time">7:59</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24"><path d="M1 6l6 6 5-5 5 5 6-6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M5 12.5C7.5 10 10 8.5 12 8.5s4.5 1.5 7 4M8.5 16C9.8 14.7 10.8 14 12 14s2.2.7 3.5 2M11 19h2"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v2"/></svg>
+        </div>
+      </div>
+      <div class="screen active">
+        <div style="background:#E8F5E9;display:flex;align-items:center;padding:0 12px;height:var(--nav-h);gap:8px;flex-shrink:0;border-bottom:1px solid rgba(39,174,96,0.2);">
+          <button onclick="showScreen('home')" style="display:flex;align-items:center;gap:6px;color:#27AE60;font-size:13px;font-weight:600;font-family:var(--font);padding:6px 4px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back
+          </button>
+          <div style="flex:1;text-align:center;font-size:15px;font-weight:700;color:#1A5C34;margin-right:52px;">Revision Recap</div>
+        </div>
+        <div style="background:#E8F5E9;padding:18px 16px 20px;position:relative;overflow:hidden;flex-shrink:0;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 90% 50%,rgba(39,174,96,0.1) 0%,transparent 65%);pointer-events:none;"></div>
+          <div style="font-size:22px;font-weight:800;color:#1A5C34;position:relative;z-index:1;">Your Progress</div>
+          <div style="font-size:11px;color:#27AE60;margin-top:3px;position:relative;z-index:1;font-weight:500;">Exam in 38 days</div>
+        </div>
+        <div style="background:#fff;display:flex;border-bottom:2px solid var(--border);flex-shrink:0;">
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;" onclick="showScreen('today-plan')">Home</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:700;color:#27AE60;border-bottom:2px solid #27AE60;margin-bottom:-2px;">Progress</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;" onclick="showScreen('schedule')">Plan</div>
+        </div>
+        <div class="scrollable">
+          <div class="readiness-card">
+            <div class="readiness-label">Estimated Exam Readiness</div>
+            <div class="readiness-pct">78%</div>
+            <div class="readiness-desc">At current pace, you'll complete the syllabus by exam day</div>
+          </div>
+          <div class="stat-pill-row">
+            <div class="stat-pill"><div class="stat-pill-icon">🔥</div><div class="stat-pill-label">Study Consistency</div><div class="stat-pill-value">7 Days</div></div>
+            <div class="stat-pill"><div class="stat-pill-icon">📚</div><div class="stat-pill-label">Hours This Week</div><div class="stat-pill-value">18.5h</div></div>
+            <div class="stat-pill"><div class="stat-pill-icon">✅</div><div class="stat-pill-label">Topics Covered</div><div class="stat-pill-value">6/12</div></div>
+          </div>
+          <div class="section-header"><div class="section-title">Topic Mastery</div></div>
+          <div class="topic-mastery-section">
+            <div class="topic-mastery-item">
+              <div class="topic-mastery-info"><div class="topic-mastery-name">Calculus Integration</div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:45%;background:var(--orange);"></div></div></div>
+              <div class="topic-mastery-pct" style="color:var(--orange);">45%</div>
+            </div>
+            <div class="topic-mastery-item">
+              <div class="topic-mastery-info"><div class="topic-mastery-name">Chemical Bonding</div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:35%;background:var(--red);"></div></div></div>
+              <div class="topic-mastery-pct" style="color:var(--red);">35%</div>
+            </div>
+            <div class="topic-mastery-item">
+              <div class="topic-mastery-info"><div class="topic-mastery-name">Organic Synthesis</div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:55%;background:var(--yellow);"></div></div></div>
+              <div class="topic-mastery-pct" style="color:var(--yellow);">55%</div>
+            </div>
+            <div class="topic-mastery-item">
+              <div class="topic-mastery-info"><div class="topic-mastery-name">Physics Mechanics</div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%;background:var(--green);"></div></div></div>
+              <div class="topic-mastery-pct" style="color:var(--green);">65%</div>
+            </div>
+            <div class="topic-mastery-item">
+              <div class="topic-mastery-info"><div class="topic-mastery-name">Electromagnetism</div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:72%;background:var(--primary);"></div></div></div>
+              <div class="topic-mastery-pct" style="color:var(--primary);">72%</div>
+            </div>
+            <div class="topic-mastery-item">
+              <div class="topic-mastery-info"><div class="topic-mastery-name">Quantum Mechanics</div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:28%;background:var(--red);"></div></div></div>
+              <div class="topic-mastery-pct" style="color:var(--red);">28%</div>
+            </div>
+          </div>
+          <div class="alert-banner">
+            <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            3 topics need urgent attention — Quantum Mechanics, Electromagnetism, and Chemical Bonding
+          </div>
+          <div class="section-header"><div class="section-title">Weekly Study Hours</div></div>
+          <div class="inline-card">
+            <div style="display:flex;align-items:flex-end;gap:8px;height:60px;padding:0 4px;">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;width:100%;background:var(--primary-light);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;"><div style="width:100%;background:var(--primary);border-radius:4px 4px 0 0;height:40%;"></div></div><span style="font-size:9px;color:var(--text-muted);">M</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;width:100%;background:var(--primary-light);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;"><div style="width:100%;background:var(--primary);border-radius:4px 4px 0 0;height:60%;"></div></div><span style="font-size:9px;color:var(--text-muted);">T</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;width:100%;background:var(--primary-light);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;"><div style="width:100%;background:var(--primary);border-radius:4px 4px 0 0;height:80%;"></div></div><span style="font-size:9px;color:var(--text-muted);">W</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;width:100%;background:var(--primary-light);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;"><div style="width:100%;background:var(--primary);border-radius:4px 4px 0 0;height:55%;"></div></div><span style="font-size:9px;color:var(--text-muted);">Th</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;width:100%;background:var(--primary-light);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;"><div style="width:100%;background:var(--primary);border-radius:4px 4px 0 0;height:90%;"></div></div><span style="font-size:9px;color:var(--text-muted);">F</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;width:100%;background:var(--primary-light);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;"><div style="width:100%;background:rgba(26,115,232,0.35);border-radius:4px 4px 0 0;height:100%;"></div></div><span style="font-size:9px;color:var(--text-muted);font-weight:700;">Sa</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;width:100%;background:var(--border);border-radius:4px 4px 0 0;"></div><span style="font-size:9px;color:var(--text-subtle);">Su</span></div>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 4: REVISION SCHEDULE ══ -->
+    <div class="phone" id="phone-schedule">
+      <div class="status-bar">
+        <span class="time">7:59</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24"><path d="M1 6l6 6 5-5 5 5 6-6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M5 12.5C7.5 10 10 8.5 12 8.5s4.5 1.5 7 4M8.5 16C9.8 14.7 10.8 14 12 14s2.2.7 3.5 2M11 19h2"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v2"/></svg>
+        </div>
+      </div>
+      <div class="screen active">
+        <div style="background:#FFF3E0;display:flex;align-items:center;padding:0 12px;height:var(--nav-h);gap:8px;flex-shrink:0;border-bottom:1px solid rgba(255,152,0,0.2);">
+          <button onclick="showScreen('home')" style="display:flex;align-items:center;gap:6px;color:#E65100;font-size:13px;font-weight:600;font-family:var(--font);padding:6px 4px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E65100" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back
+          </button>
+          <div style="flex:1;text-align:center;font-size:15px;font-weight:700;color:#7A3B00;margin-right:52px;">Revision Recap</div>
+        </div>
+        <div style="background:#FFF3E0;padding:18px 16px 20px;position:relative;overflow:hidden;flex-shrink:0;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 90% 50%,rgba(255,152,0,0.1) 0%,transparent 65%);pointer-events:none;"></div>
+          <div style="font-size:22px;font-weight:800;color:#7A3B00;position:relative;z-index:1;">Your Revision Schedule</div>
+          <div style="font-size:11px;color:#E65100;margin-top:3px;position:relative;z-index:1;font-weight:500;">38 days until exam</div>
+        </div>
+        <div style="background:#fff;display:flex;border-bottom:2px solid var(--border);flex-shrink:0;">
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;" onclick="showScreen('today-plan')">Home</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;" onclick="showScreen('progress')">Progress</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:700;color:#E65100;border-bottom:2px solid #E65100;margin-bottom:-2px;">Plan</div>
+        </div>
+        <div class="scrollable">
+          <div class="schedule-update-banner">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Plan updated yesterday based on your performance
+          </div>
+          <!-- Today -->
+          <div class="schedule-day">
+            <div class="schedule-day-header"><div class="schedule-day-label"><span class="emoji">📅</span> Today</div></div>
+            <div class="card-section" style="margin:0 0 8px;">
+              <div class="schedule-topic-item" style="padding:10px 14px;">
+                <div class="schedule-topic-dot" style="background:var(--red);"></div>
+                <div style="flex:1;"><div class="schedule-topic-text">Calculus Integration</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px;">90 min · Medium confidence</div></div>
+                <span class="confidence-tag medium" style="font-size:9px;">Medium</span>
+              </div>
+              <div class="schedule-divider" style="margin:0 14px;"></div>
+              <div class="schedule-topic-item" style="padding:10px 14px;">
+                <div class="schedule-topic-dot" style="background:var(--red);"></div>
+                <div style="flex:1;"><div class="schedule-topic-text">Chemical Bonding</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px;">75 min · Low confidence</div></div>
+                <span class="confidence-tag low" style="font-size:9px;">Low</span>
+              </div>
+              <div class="schedule-divider" style="margin:0 14px;"></div>
+              <div class="schedule-topic-item" style="padding:10px 14px;">
+                <div class="schedule-topic-dot" style="background:var(--green);"></div>
+                <div style="flex:1;"><div class="schedule-topic-text">Organic Synthesis</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px;">80 min · High confidence</div></div>
+                <span class="confidence-tag high" style="font-size:9px;">High</span>
+              </div>
+            </div>
+          </div>
+          <!-- Tomorrow -->
+          <div class="schedule-day">
+            <div class="schedule-day-header"><div class="schedule-day-label"><span class="emoji">📅</span> Tomorrow</div></div>
+            <div class="card-section" style="margin:0 0 8px;">
+              <div class="schedule-topic-item" style="padding:10px 14px;">
+                <div class="schedule-topic-dot" style="background:var(--orange);"></div>
+                <div style="flex:1;"><div class="schedule-topic-text">Physics Mechanics</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px;">60 min · Medium confidence</div></div>
+                <span class="confidence-tag medium" style="font-size:9px;">Medium</span>
+              </div>
+              <div class="schedule-divider" style="margin:0 14px;"></div>
+              <div class="schedule-topic-item" style="padding:10px 14px;">
+                <div class="schedule-topic-dot" style="background:var(--red);"></div>
+                <div style="flex:1;"><div class="schedule-topic-text">Electromagnetism</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px;">70 min · Low confidence</div></div>
+                <span class="confidence-tag low" style="font-size:9px;">Low</span>
+              </div>
+            </div>
+          </div>
+          <!-- +2 Wed -->
+          <div class="schedule-day">
+            <div class="schedule-day-header"><div class="schedule-day-label"><span class="emoji">📅</span> +2 (Wed)</div></div>
+            <div class="card-section" style="margin:0 0 8px;">
+              <div class="schedule-topic-item" style="padding:10px 14px;">
+                <div class="schedule-topic-dot" style="background:var(--purple);"></div>
+                <div style="flex:1;"><div class="schedule-topic-text">Quantum Mechanics</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px;">90 min · Low confidence</div></div>
+                <span class="confidence-tag low" style="font-size:9px;">Low</span>
+              </div>
+              <div class="schedule-divider" style="margin:0 14px;"></div>
+              <div class="schedule-topic-item" style="padding:10px 14px;">
+                <div class="schedule-topic-dot" style="background:var(--orange);"></div>
+                <div style="flex:1;"><div class="schedule-topic-text">Calculus Integration</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px;">Revision · 45 min</div></div>
+                <span class="confidence-tag medium" style="font-size:9px;">Revision</span>
+              </div>
+            </div>
+          </div>
+          <!-- +3 Thu Rest -->
+          <div class="schedule-day">
+            <div class="schedule-day-header">
+              <div class="schedule-day-label"><span class="emoji">📅</span> +3 (Thu)</div>
+              <span class="rest-tag">Rest Day</span>
+            </div>
+            <div class="inline-card" style="margin:0 0 8px;text-align:center;padding:16px;">
+              <div style="font-size:22px;margin-bottom:6px;">😴</div>
+              <div style="font-size:13px;font-weight:600;color:var(--text-muted);">Recovery day — no study planned</div>
+            </div>
+          </div>
+          <div class="confidence-legend">
+            <div class="confidence-legend-title">Confidence Levels</div>
+            <div class="confidence-legend-row">
+              <div class="confidence-legend-item"><div class="confidence-dot" style="background:var(--green);"></div><span style="color:var(--green);">High</span></div>
+              <div class="confidence-legend-item"><div class="confidence-dot" style="background:var(--orange);"></div><span style="color:var(--orange);">Medium</span></div>
+              <div class="confidence-legend-item"><div class="confidence-dot" style="background:var(--red);"></div><span style="color:var(--red);">Low</span></div>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 5: TOPIC DETAIL ══ -->
+    <div class="phone" id="phone-topic-detail">
+      <div class="status-bar">
+        <span class="time">7:59</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24"><path d="M1 6l6 6 5-5 5 5 6-6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M5 12.5C7.5 10 10 8.5 12 8.5s4.5 1.5 7 4M8.5 16C9.8 14.7 10.8 14 12 14s2.2.7 3.5 2M11 19h2"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v2"/></svg>
+        </div>
+      </div>
+      <div class="screen active">
+        <div class="topic-detail-hero">
+          <button class="back-btn" onclick="showScreen('today-plan')">
+            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back
+          </button>
+          <div class="topic-detail-title">Calculus Integration</div>
+          <div class="topic-detail-meta">
+            <span class="topic-detail-tag">Mathematics</span>
+            <span class="topic-detail-tag">Medium Confidence</span>
+            <span class="topic-detail-tag">90 min</span>
+          </div>
+        </div>
+        <div class="scrollable">
+          <div class="inline-card" style="display:flex;align-items:center;gap:16px;">
+            <div style="position:relative;width:64px;height:64px;flex-shrink:0;">
+              <svg width="64" height="64" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="7"/>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="var(--orange)" stroke-width="7" stroke-dasharray="163" stroke-dashoffset="90" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--orange);">45%</div>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-heading);">Current Mastery</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Need 70%+ to pass with confidence</div>
+              <div style="margin-top:8px;display:flex;gap:6px;"><span class="tag tag-orange">Weak Areas: 3</span></div>
+            </div>
+          </div>
+          <div class="section-header"><div class="section-title">Focus Areas</div></div>
+          <div class="card-section">
+            <div style="padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;"></div>
+              <div style="flex:1;font-size:13px;font-weight:600;color:var(--text-heading);">Definite Integrals</div>
+              <span class="tag tag-red">Weak</span>
+            </div>
+            <div style="padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;"></div>
+              <div style="flex:1;font-size:13px;font-weight:600;color:var(--text-heading);">Integration by Parts</div>
+              <span class="tag tag-orange">Medium</span>
+            </div>
+            <div style="padding:12px 16px;display:flex;align-items:center;gap:10px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;"></div>
+              <div style="flex:1;font-size:13px;font-weight:600;color:var(--text-heading);">Substitution Method</div>
+              <span class="tag tag-green">Strong</span>
+            </div>
+          </div>
+          <div class="section-header"><div class="section-title">Study Resources</div></div>
+          <div class="resource-card">
+            <div class="resource-icon" style="background:#E3F0FF;">🎬</div>
+            <div class="resource-info"><div class="resource-title">Video Lecture</div><div class="resource-sub">Calculus Integration – Part 2 · 45 min</div></div>
+            <div class="resource-action">Watch</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon" style="background:#FFF3E0;">📝</div>
+            <div class="resource-info"><div class="resource-title">Practice DPP</div><div class="resource-sub">20 questions · Difficulty: Medium</div></div>
+            <div class="resource-action">Start</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon" style="background:#E8F5E9;">📖</div>
+            <div class="resource-info"><div class="resource-title">Notes & Formulas</div><div class="resource-sub">Quick reference · 8 pages</div></div>
+            <div class="resource-action">Read</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon" style="background:#F3E5F5;">🧩</div>
+            <div class="resource-info"><div class="resource-title">Past Paper Questions</div><div class="resource-sub">JEE 2018–2023 · 35 questions</div></div>
+            <div class="resource-action">Attempt</div>
+          </div>
+          <div style="height:20px;"></div>
+        </div>
+        <div style="padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);">
+          <button class="start-studying-btn" style="margin:0;width:100%;">
+            <svg viewBox="0 0 24 24" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            Start Studying This Topic
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 6: EMPTY / FIRST TIME STATE ══ -->
+    <div class="phone" id="phone-empty">
+      <div class="status-bar">
+        <span class="time">7:59</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24"><path d="M1 6l6 6 5-5 5 5 6-6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M5 12.5C7.5 10 10 8.5 12 8.5s4.5 1.5 7 4M8.5 16C9.8 14.7 10.8 14 12 14s2.2.7 3.5 2M11 19h2"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v2"/></svg>
+        </div>
+      </div>
+      <div class="screen active">
+        <div class="recap-hero">
+          <div class="recap-hero-greeting">Welcome, Arjun! 🎉</div>
+          <div class="recap-hero-title">Let's Build Your Plan</div>
+          <div class="recap-hero-sub">No revision data yet — let's get started</div>
+        </div>
+        <div style="background:var(--surface);display:flex;border-bottom:2px solid var(--border);">
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:700;color:var(--primary);border-bottom:2px solid var(--primary);margin-bottom:-2px;">Home</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);">Progress</div>
+          <div style="flex:1;text-align:center;padding:12px 0;font-size:13px;font-weight:600;color:var(--text-muted);">Plan</div>
+        </div>
+        <div class="scrollable">
+          <div class="inline-card" style="margin-top:12px;">
+            <div style="font-size:14px;font-weight:700;color:var(--text-heading);margin-bottom:8px;">📅 Set Your Exam Date</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">We'll build a personalized revision schedule for you</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button style="background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:700;padding:8px 16px;border-radius:var(--radius-full);font-family:var(--font);">JEE Mains 2025</button>
+              <button style="background:var(--bg);color:var(--text-body);font-size:12px;font-weight:600;padding:8px 16px;border-radius:var(--radius-full);font-family:var(--font);">JEE Advanced</button>
+              <button style="background:var(--bg);color:var(--text-body);font-size:12px;font-weight:600;padding:8px 16px;border-radius:var(--radius-full);font-family:var(--font);">Custom Date</button>
+            </div>
+          </div>
+          <div class="section-header"><div class="section-title">Setup Checklist</div></div>
+          <div class="card-section">
+            <div style="padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">✅</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text-heading);">Join a Batch</div><div style="font-size:11px;color:var(--text-muted);">Yakeen 3.0 2023 — Active</div></div>
+            </div>
+            <div style="padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--orange-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">⚙️</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text-heading);">Set Exam Date</div><div style="font-size:11px;color:var(--text-muted);">Tell us when your exam is</div></div>
+              <span class="tag tag-orange">Pending</span>
+            </div>
+            <div style="padding:14px 16px;display:flex;align-items:center;gap:12px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">📊</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text-heading);">Take Diagnostic Test</div><div style="font-size:11px;color:var(--text-muted);">Unlocks after exam date is set</div></div>
+              <span class="tag" style="background:var(--bg);color:var(--text-subtle);">Locked</span>
+            </div>
+          </div>
+          <div class="empty-state">
+            <div class="icon">📋</div>
+            <div class="empty-state-title">Your Plan Will Appear Here</div>
+            <div class="empty-state-sub">Complete the setup above to get your personalized revision plan based on your strengths and weaknesses.</div>
+            <button class="empty-action-btn">Complete Setup →</button>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item active"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>HOME</div>
+          <div class="bottom-nav-item"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>PROGRESS</div>
+          <div class="bottom-nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>PLAN</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /phone-wrapper -->
+</main>
+
+<!-- Footer -->
+<footer class="page-footer">Recap · PhysicsWallah Design Prototype · 2025</footer>
+
+<script>
+function showScreen(id) {
+  // Hide all phones
+  document.querySelectorAll('.phone').forEach(p => p.classList.remove('active'));
+  // Show target
+  document.getElementById('phone-' + id).classList.add('active');
+  // Update nav buttons
+  document.querySelectorAll('.screen-nav-btn').forEach(b => b.classList.remove('active'));
+  const map = { 'home': 0, 'today-plan': 1, 'progress': 2, 'schedule': 3, 'topic-detail': 4, 'empty': 5 };
+  const btns = document.querySelectorAll('.screen-nav-btn');
+  if (btns[map[id]]) btns[map[id]].classList.add('active');
+}
+</script>
+</body>
+</html>
